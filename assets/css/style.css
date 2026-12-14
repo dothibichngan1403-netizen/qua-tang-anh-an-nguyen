@@ -1,0 +1,1445 @@
+/* ==========================================================================
+   MÓN QUÀ TẶNG ANH AN NGUYỄN — KIẾN TRÚC THIẾT KẾ TRUYỀN THỐNG & 6 TRANG LỘC
+   60-30-10 Ánh Trăng: #FAF8F4 / #FFFFFF (60%) | #143632 / #231F1E (30%) | #C59B27 (10%)
+   Golden Ratio: 1 : 1.618 | Rule of Thirds | 12-Column Editorial Grid
+   ========================================================================== */
+
+:root {
+  /* Palette 60 - 30 - 10 */
+  --bg-moonlight: #FAF8F4;
+  --bg-porcelain: #FFFFFF;
+  --bg-soft-cream: #F3EFE7;
+  --ink-jade: #143632;
+  --ink-jade-deep: #0D2623;
+  --ink-jade-soft: #22514B;
+  --ink-espresso: #231F1E;
+  --ink-muted: #57524E;
+  --gold-champagne: #C59B27;
+  --gold-light: #DFC066;
+  --gold-hairline: rgba(197, 155, 39, 0.34);
+  --gold-glow: rgba(197, 155, 39, 0.16);
+  --jade-hairline: rgba(20, 54, 50, 0.14);
+
+  /* Golden Ratio Modular Type Scale (phi = 1.618) */
+  --font-scale: 1;
+  --fs-body: calc(1.125rem * var(--font-scale));        /* 18px */
+  --fs-small: calc(0.875rem * var(--font-scale));       /* 14px */
+  --fs-label: calc(0.8125rem * var(--font-scale));      /* 13px */
+  --fs-quote: calc(1.5rem * var(--font-scale));         /* ~24px - 29px */
+  --fs-h3: calc(1.625rem * var(--font-scale));          /* ~26px */
+  --fs-h2: calc(clamp(1.95rem, 3.2vw, 2.94rem) * var(--font-scale)); /* ~47px */
+  --fs-h1: calc(clamp(2.55rem, 4.9vw, 4.65rem) * var(--font-scale)); /* ~74px */
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 12-Column Editorial Grid */
+  --grid-max: 1200px;
+  --grid-gutter: 28px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 48px rgba(20, 54, 50, 0.08);
+  --shadow-card: 0 12px 32px rgba(20, 54, 50, 0.06);
+  --shadow-gold: 0 10px 30px rgba(197, 155, 39, 0.22);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.78;
+  color: var(--ink-espresso);
+  background-color: var(--bg-moonlight);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(197, 155, 39, 0.055), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(20, 54, 50, 0.045), transparent 44%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-champagne);
+  outline-offset: 3px;
+}
+
+/* Subtle Architectural Golden-Ratio Background Lines */
+.editorial-guides {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+}
+
+.editorial-guides::before,
+.editorial-guides::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--gold-hairline) 20%,
+    var(--gold-hairline) 80%,
+    transparent
+  );
+}
+
+.editorial-guides::before {
+  left: 33.3333%;
+}
+
+.editorial-guides::after {
+  left: 66.6667%;
+}
+
+/* ==========================================================================
+   WELCOME OVERLAY (THIỆP MỞ ĐẦU) — RULE OF THIRDS FOCAL PLACEMENT
+   ========================================================================== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(197, 155, 39, 0.14), transparent 52%),
+    linear-gradient(160deg, #0E2926 0%, #143632 52%, #1C2E2B 100%);
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  transition: opacity 0.9s var(--ease-editorial), transform 0.95s var(--ease-editorial), visibility 0.9s;
+}
+
+.welcome-overlay.is-opened {
+  opacity: 0;
+  transform: scale(1.06) translateY(-16px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  grid-row: 2;
+  position: relative;
+  width: min(680px, 100%);
+  background: linear-gradient(180deg, rgba(250, 248, 244, 0.98) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid var(--gold-champagne);
+  border-radius: var(--radius-md);
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1.6rem, 4.5vw, 3.6rem);
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.42), inset 0 0 0 8px rgba(250, 248, 244, 1), inset 0 0 0 9px var(--gold-hairline);
+  transform-style: preserve-3d;
+  animation: cardFloatIn 0.95s var(--ease-editorial) both;
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.welcome-corners {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+}
+
+.welcome-corners::before,
+.welcome-corners::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold-champagne);
+  border-style: solid;
+}
+
+.welcome-corners::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.welcome-corners::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.welcome-seal {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1.35rem;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-champagne), var(--gold-light), var(--gold-champagne));
+  box-shadow: var(--shadow-gold);
+}
+
+.welcome-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 50%;
+  border: 2px solid var(--bg-porcelain);
+}
+
+.welcome-kicker {
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-jade);
+  margin-bottom: 1rem;
+}
+
+.welcome-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--ink-muted);
+  max-width: 46ch;
+  margin: 0 auto 1.8rem;
+  line-height: 1.75;
+}
+
+.welcome-song-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(20, 54, 50, 0.06);
+  border: 1px solid var(--jade-hairline);
+  color: var(--ink-jade);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.btn-open-gift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #143632 0%, #1F4E48 100%);
+  color: var(--bg-porcelain);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--gold-champagne);
+  box-shadow: 0 14px 36px rgba(20, 54, 50, 0.28), 0 0 0 4px rgba(197, 155, 39, 0.16);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial), background 0.35s;
+}
+
+.btn-open-gift:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: linear-gradient(135deg, #19453F 0%, #245B54 100%);
+  box-shadow: 0 18px 42px rgba(20, 54, 50, 0.35), 0 0 0 6px rgba(197, 155, 39, 0.24);
+}
+
+.btn-open-gift:active {
+  transform: scale(0.99);
+}
+
+.welcome-note {
+  margin-top: 1.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   TOP EDITORIAL HEADER & CONTROLS
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0.85rem clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.brand-monogram {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-champagne);
+  background: var(--ink-jade);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink-jade);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 6 Trang Lộc Page Switcher */
+.loc-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.loc-tab {
+  position: relative;
+  padding: 0.42rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.25s, background 0.25s, border-color 0.25s;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.loc-tab:hover {
+  color: var(--ink-jade);
+  background: rgba(20, 54, 50, 0.05);
+}
+
+.loc-tab.is-active {
+  color: var(--bg-porcelain);
+  background: var(--ink-jade);
+  border-color: var(--gold-champagne);
+  font-weight: 600;
+}
+
+/* Utility Controls: A-, A+, Music */
+.utility-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.util-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--jade-hairline);
+  background: var(--bg-porcelain);
+  color: var(--ink-jade);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+}
+
+.util-btn:hover {
+  border-color: var(--gold-champagne);
+  background: #FFFDF8;
+  transform: translateY(-1px);
+}
+
+.music-btn {
+  border-color: var(--gold-champagne);
+  background: var(--ink-jade);
+  color: var(--bg-porcelain);
+  padding: 0 0.95rem;
+}
+
+.music-btn:hover {
+  background: var(--ink-jade-soft);
+  color: var(--bg-porcelain);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+
+.music-bars span {
+  width: 2.5px;
+  height: 5px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: height 0.2s;
+}
+
+.music-btn.is-playing .music-bars span:nth-child(1) {
+  animation: eqBar 0.85s ease-in-out infinite alternate;
+}
+
+.music-btn.is-playing .music-bars span:nth-child(2) {
+  animation: eqBar 0.65s ease-in-out 0.2s infinite alternate;
+}
+
+.music-btn.is-playing .music-bars span:nth-child(3) {
+  animation: eqBar 0.95s ease-in-out 0.1s infinite alternate;
+}
+
+@keyframes eqBar {
+  from { height: 4px; }
+  to { height: 13px; }
+}
+
+/* Progress Rule (1px Gold Hairline) */
+.progress-track {
+  height: 2px;
+  width: 100%;
+  background: rgba(20, 54, 50, 0.08);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 16.666%;
+  background: linear-gradient(90deg, var(--gold-champagne), var(--gold-light));
+  transition: width 0.6s var(--ease-editorial);
+}
+
+/* ==========================================================================
+   4D PAGE STAGE — 6 TRANG LỘC
+   ========================================================================== */
+.pages-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  perspective: 1800px;
+  padding: clamp(2rem, 4.5vw, 4.2rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.loc-page {
+  display: none;
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  transform-style: preserve-3d;
+}
+
+.loc-page.is-active {
+  display: block;
+  animation: pageEnter4D 0.72s var(--ease-editorial) both;
+}
+
+.loc-page.is-active.enter-prev {
+  animation: pageEnter4DPrev 0.72s var(--ease-editorial) both;
+}
+
+@keyframes pageEnter4D {
+  from {
+    opacity: 0;
+    transform: translateX(36px) translateZ(-40px) rotateY(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0) rotateY(0);
+  }
+}
+
+@keyframes pageEnter4DPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-36px) translateZ(-40px) rotateY(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0) rotateY(0);
+  }
+}
+
+/* ==========================================================================
+   12-COLUMN EDITORIAL GRID & GOLDEN RATIO (61.8% : 38.2%)
+   ========================================================================== */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+  align-items: center;
+}
+
+/* Strict Golden Ratio 2-column split inside the 12-col canvas */
+.golden-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.golden-split.is-reversed {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+}
+
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-7  { grid-column: span 7; }
+.col-6  { grid-column: span 6; }
+.col-5  { grid-column: span 5; }
+.col-4  { grid-column: span 4; }
+
+/* Negative Space Breathing Frame */
+.editorial-surface {
+  background: var(--bg-porcelain);
+  border: 1px solid var(--jade-hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4.8vw, 4.25rem);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.editorial-surface::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  border: 1px solid rgba(197, 155, 39, 0.22);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   VISUAL HIERARCHY & TYPOGRAPHY
+   ========================================================================== */
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 1rem;
+}
+
+.category-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold-champagne);
+}
+
+.display-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink-jade);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.page-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink-jade);
+  margin-bottom: 1.25rem;
+}
+
+.section-h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--ink-jade);
+  margin-bottom: 0.65rem;
+}
+
+.lead-copy {
+  font-size: calc(1.2rem * var(--font-scale));
+  line-height: 1.8;
+  color: var(--ink-espresso);
+  margin-bottom: 1.5rem;
+}
+
+.body-copy {
+  font-size: var(--fs-body);
+  line-height: 1.78;
+  color: var(--ink-espresso);
+  margin-bottom: 1.25rem;
+}
+
+.body-copy:last-child {
+  margin-bottom: 0;
+}
+
+/* Gold-bordered Pull-quote */
+.pull-quote {
+  position: relative;
+  margin: 1.8rem 0;
+  padding: 1.15rem 1.5rem 1.15rem 1.75rem;
+  border-left: 3px solid var(--gold-champagne);
+  background: linear-gradient(90deg, rgba(197, 155, 39, 0.08), rgba(250, 248, 244, 0.3));
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-quote);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-jade);
+}
+
+.pull-quote cite {
+  display: block;
+  margin-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+}
+
+.gold-divider {
+  width: 72px;
+  height: 1px;
+  background: var(--gold-champagne);
+  margin: 1.5rem 0;
+}
+
+.gold-divider.is-centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   GOLDEN RATIO PHOTO FRAMES & RULE OF THIRDS FOCAL CROPPING
+   ========================================================================== */
+.art-frame {
+  position: relative;
+  padding: 12px;
+  background: var(--bg-porcelain);
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.art-frame::before,
+.art-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold-champagne);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.art-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: var(--radius-md);
+}
+
+.art-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.frame-golden-portrait {
+  aspect-ratio: 1 / 1.45;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: var(--bg-soft-cream);
+}
+
+.frame-golden-landscape {
+  aspect-ratio: 1.618 / 1;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: var(--bg-soft-cream);
+}
+
+.frame-golden-portrait img,
+.frame-golden-landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%; /* Rule of Thirds upper focal line */
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.art-frame:hover img {
+  transform: scale(1.03);
+}
+
+.frame-caption {
+  margin-top: 0.85rem;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.frame-caption strong {
+  color: var(--ink-jade);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   TRANG 1 — SYMMETRICAL BALANCE HERO & RADIANT PORTRAIT
+   ========================================================================== */
+.hero-symmetrical {
+  text-align: center;
+}
+
+.hero-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 32vw, 400px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-hairline);
+  margin-bottom: -76px;
+}
+
+.hero-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%; /* Rule of thirds horizon */
+}
+
+.hero-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 54, 50, 0.12) 0%,
+    rgba(20, 54, 50, 0.08) 55%,
+    rgba(250, 248, 244, 0.92) 100%
+  );
+}
+
+.hero-avatar-medallion {
+  position: relative;
+  z-index: 2;
+  width: clamp(148px, 18vw, 186px);
+  height: clamp(148px, 18vw, 186px);
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--gold-champagne), #F0DA8A, var(--gold-champagne));
+  box-shadow: 0 18px 42px rgba(20, 54, 50, 0.22);
+}
+
+.hero-avatar-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%; /* Eye line on top third */
+  border-radius: 50%;
+  border: 4px solid var(--bg-porcelain);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.75rem auto 2.25rem;
+  max-width: 760px;
+}
+
+.info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  background: var(--bg-moonlight);
+  border: 1px solid var(--gold-hairline);
+  color: var(--ink-jade);
+  font-size: calc(0.95rem * var(--font-scale));
+  font-weight: 500;
+}
+
+.hero-intro-text {
+  max-width: 62ch;
+  margin: 0 auto 2rem;
+}
+
+/* ==========================================================================
+   HIGHLIGHT CARDS & VALUE PILLARS (TRANG 2 & 3)
+   ========================================================================== */
+.value-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.value-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.15rem 1.3rem;
+  background: var(--bg-moonlight);
+  border: 1px solid var(--jade-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.value-item:hover {
+  border-color: var(--gold-champagne);
+  transform: translateY(-2px);
+}
+
+.value-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink-jade);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-champagne);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.value-item h4 {
+  font-family: var(--font-display);
+  font-size: calc(1.38rem * var(--font-scale));
+  color: var(--ink-jade);
+  margin-bottom: 0.25rem;
+}
+
+.value-item p {
+  font-size: calc(1rem * var(--font-scale));
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   TRANG 4 — CURATED GALLERY (6–9 MEMORABLE MOMENTS + LIGHTBOX)
+   ========================================================================== */
+.gallery-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.moment-card {
+  position: relative;
+  background: var(--bg-moonlight);
+  border: 1px solid var(--jade-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-editorial), border-color 0.35s, box-shadow 0.35s;
+}
+
+.moment-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-champagne);
+  box-shadow: 0 18px 40px rgba(20, 54, 50, 0.12);
+}
+
+.moment-img-wrap {
+  position: relative;
+  aspect-ratio: 1.618 / 1;
+  overflow: hidden;
+  background: var(--bg-soft-cream);
+  flex: 1;
+}
+
+.moment-card.is-featured {
+  grid-column: span 2;
+}
+
+.moment-card.is-featured .moment-img-wrap {
+  aspect-ratio: 2.15 / 1;
+}
+
+.moment-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.moment-card:hover .moment-img-wrap img {
+  transform: scale(1.05);
+}
+
+.moment-zoom-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(20, 54, 50, 0.84);
+  color: var(--bg-porcelain);
+  border: 1px solid var(--gold-champagne);
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.moment-meta {
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+
+.moment-tag {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.moment-title {
+  font-family: var(--font-display);
+  font-size: calc(1.32rem * var(--font-scale));
+  font-weight: 600;
+  color: var(--ink-jade);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   TRANG 5 — POETIC BLESSINGS & GRATITUDE
+   ========================================================================== */
+.poem-scroll {
+  background: linear-gradient(180deg, #FAF8F4 0%, #FFFFFF 100%);
+  border: 1px solid var(--gold-champagne);
+  border-radius: var(--radius-md);
+  padding: clamp(1.8rem, 4vw, 3rem);
+  position: relative;
+}
+
+.poem-stanza {
+  font-family: var(--font-display);
+  font-size: calc(1.48rem * var(--font-scale));
+  line-height: 1.72;
+  color: var(--ink-jade);
+  margin-bottom: 1.45rem;
+}
+
+.poem-stanza:last-of-type {
+  margin-bottom: 0;
+}
+
+.blessing-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.blessing-chip {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-moonlight);
+  border: 1px solid var(--gold-hairline);
+}
+
+.blessing-chip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: calc(1.3rem * var(--font-scale));
+  color: var(--ink-jade);
+  margin-bottom: 0.25rem;
+}
+
+.blessing-chip span {
+  font-size: calc(0.95rem * var(--font-scale));
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   TRANG 6 — SYMMETRICAL FACEBOOK CONNECT & GIFT INSCRIPTION
+   ========================================================================== */
+.connect-symmetrical {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.connect-portrait {
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--gold-champagne), var(--gold-light), var(--gold-champagne));
+  box-shadow: var(--shadow-gold);
+}
+
+.connect-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  border-radius: 50%;
+  border: 3px solid var(--bg-porcelain);
+}
+
+.btn-facebook-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.15rem 2.6rem;
+  margin: 1.8rem 0 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #143632 0%, #1E5049 100%);
+  color: var(--bg-porcelain);
+  font-size: calc(1.1rem * var(--font-scale));
+  font-weight: 600;
+  border: 1.5px solid var(--gold-champagne);
+  box-shadow: 0 16px 38px rgba(20, 54, 50, 0.24), 0 0 0 5px rgba(197, 155, 39, 0.14);
+  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s, background 0.3s;
+}
+
+.btn-facebook-cta:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #19453F 0%, #26635B 100%);
+  box-shadow: 0 20px 44px rgba(20, 54, 50, 0.3), 0 0 0 7px rgba(197, 155, 39, 0.22);
+}
+
+.gift-inscription-box {
+  margin-top: 1.5rem;
+  padding: 1.8rem 2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-moonlight);
+  border: 1px solid var(--gold-champagne);
+  position: relative;
+}
+
+.gift-inscription-label {
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.gift-inscription-exact {
+  font-family: var(--font-display);
+  font-size: calc(clamp(1.7rem, 3vw, 2.35rem) * var(--font-scale));
+  font-weight: 700;
+  color: var(--ink-jade);
+}
+
+/* ==========================================================================
+   PAGE CONTROLS (NEXT / PREV) & GLOBAL FOOTER
+   ========================================================================== */
+.page-pager {
+  max-width: var(--grid-max);
+  margin: 2rem auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.25rem;
+}
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--jade-hairline);
+  background: var(--bg-porcelain);
+  color: var(--ink-jade);
+  font-size: calc(0.98rem * var(--font-scale));
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(20, 54, 50, 0.06);
+  transition: all 0.28s var(--ease-editorial);
+}
+
+.pager-btn:hover:not(:disabled) {
+  border-color: var(--gold-champagne);
+  background: var(--ink-jade);
+  color: var(--bg-porcelain);
+  transform: translateY(-2px);
+}
+
+.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pager-btn.is-primary {
+  background: var(--ink-jade);
+  color: var(--bg-porcelain);
+  border-color: var(--gold-champagne);
+}
+
+.pager-btn.is-primary:hover:not(:disabled) {
+  background: var(--ink-jade-soft);
+}
+
+.pager-indicator {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-jade);
+  letter-spacing: 0.06em;
+}
+
+.pager-indicator span {
+  color: var(--gold-champagne);
+}
+
+/* Global Footer */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  background: var(--ink-jade);
+  color: var(--bg-moonlight);
+  border-top: 2px solid var(--gold-champagne);
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer-exact-message {
+  font-family: var(--font-display);
+  font-size: calc(clamp(1.55rem, 2.5vw, 2rem) * var(--font-scale));
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+}
+
+.footer-meta {
+  font-size: 0.9rem;
+  color: rgba(250, 248, 244, 0.78);
+}
+
+/* ==========================================================================
+   LIGHTBOX VIEWER
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(13, 38, 35, 0.94);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.lightbox.is-open {
+  display: flex;
+  animation: fadeIn 0.28s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lightbox-figure {
+  position: relative;
+  max-height: 76vh;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--gold-champagne);
+  background: #0A1D1B;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-figure img {
+  max-height: 74vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  color: var(--bg-moonlight);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lb-btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-champagne);
+  background: rgba(250, 248, 244, 0.12);
+  color: var(--bg-porcelain);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+
+.lb-btn:hover {
+  background: var(--gold-champagne);
+  color: var(--ink-jade-deep);
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET (2-COL) & MOBILE (1-COL, 390px ZERO OVERFLOW)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .loc-nav {
+    display: none;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moment-card.is-featured {
+    grid-column: span 1;
+  }
+
+  .moment-card.is-featured .moment-img-wrap {
+    aspect-ratio: 1.618 / 1;
+  }
+
+  .golden-split,
+  .golden-split.is-reversed,
+  .gallery-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .editorial-guides {
+    display: none;
+  }
+
+  .header-inner {
+    padding: 0.7rem 1rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .music-label {
+    display: none;
+  }
+
+  .editorial-surface {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .editorial-surface::before {
+    inset: 8px;
+  }
+
+  .hero-cover-wrap {
+    height: 210px;
+    margin-bottom: -58px;
+  }
+
+  .hero-avatar-medallion {
+    width: 126px;
+    height: 126px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .moment-card.is-featured {
+    grid-column: span 1;
+  }
+
+  .moment-card.is-featured .moment-img-wrap {
+    aspect-ratio: 1.618 / 1;
+  }
+
+  .blessing-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .page-pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pager-btn {
+    padding: 0.75rem 1.2rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* Mobile quick 6-dot bar */
+.mobile-loc-bar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-loc-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem 0.6rem;
+    border-top: 1px solid rgba(20, 54, 50, 0.08);
+    overflow-x: auto;
+  }
+
+  .mobile-loc-dot {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    border: 1px solid var(--jade-hairline);
+    background: var(--bg-porcelain);
+    flex-shrink: 0;
+  }
+
+  .mobile-loc-dot.is-active {
+    background: var(--ink-jade);
+    color: var(--gold-light);
+    border-color: var(--gold-champagne);
+  }
+}

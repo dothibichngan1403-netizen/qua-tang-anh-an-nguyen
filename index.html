@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món quà tặng anh An Nguyễn — Tuyển Tập 6 Trang Lộc</title>
+  <meta name="description" content="Món quà tặng anh An Nguyễn — Website quà tặng nghệ thuật chuẩn kiến trúc truyền thống gồm 6 Trang Lộc kèm ca khúc Nothing's Gonna Change My Love for You." />
+  <meta property="og:title" content="Món quà tặng anh An Nguyễn" />
+  <meta property="og:description" content="Tuyển tập 6 Trang Lộc trân quý gửi tặng Anh An Nguyễn — Dấu ấn kiến tạo, đam mê sân cỏ và lời chúc bình an, hanh thông." />
+  <meta property="og:image" content="assets/images/cover.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Subtle Rule-of-Thirds Architectural Hairlines -->
+  <div class="editorial-guides" aria-hidden="true"></div>
+
+  <!-- Background Audio: Nothing's Gonna Change My Love for You -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/audio/nothings-gonna-change-my-love-for-you.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ======================================================================
+       THIỆP MỞ ĐẦU (WELCOME OVERLAY)
+       ====================================================================== -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-corners" aria-hidden="true"></div>
+
+      <div class="welcome-seal">
+        <img src="assets/images/avatar.jpg" alt="Chân dung Anh An Nguyễn" />
+      </div>
+
+      <p class="welcome-kicker">Thiệp Trân Quý · 6 Trang Lộc</p>
+      <h1 id="welcomeTitle" class="welcome-title">Kính Tặng Anh An Nguyễn</h1>
+      <p class="welcome-subtitle">
+        Một ấn phẩm nhỏ được chăm chút bằng tất cả sự trân trọng, lưu giữ những dấu ấn bản lĩnh, niềm vui sân cỏ và lời chúc bình an, rạng rỡ gửi đến anh.
+      </p>
+
+      <div class="welcome-song-tag">
+        <span aria-hidden="true">♪</span>
+        <span>Nothing's Gonna Change My Love for You</span>
+      </div>
+
+      <div>
+        <button id="openGiftBtn" type="button" class="btn-open-gift">
+          <span>Chạm Để Mở Món Quà</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <p class="welcome-note">Chạm để mở thiệp và thưởng thức giai điệu du dương</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER & 6 TRANG LỘC NAVIGATION + ACCESSIBILITY CONTROLS
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-mark" data-go-page="1" aria-label="Về Trang 1">
+        <span class="brand-monogram">AN</span>
+        <span class="brand-text">
+          <span class="brand-title">Anh An Nguyễn</span>
+          <span class="brand-sub">Tuyển Tập 6 Trang Lộc</span>
+        </span>
+      </button>
+
+      <nav class="loc-nav" aria-label="Điều hướng 6 Trang Lộc">
+        <button type="button" class="loc-tab is-active" data-go-page="1">01 · Chào Đón</button>
+        <button type="button" class="loc-tab" data-go-page="2">02 · Dấu Ấn</button>
+        <button type="button" class="loc-tab" data-go-page="3">03 · Năng Lượng</button>
+        <button type="button" class="loc-tab" data-go-page="4">04 · Khoảnh Khắc</button>
+        <button type="button" class="loc-tab" data-go-page="5">05 · Kính Chúc</button>
+        <button type="button" class="loc-tab" data-go-page="6">06 · Kết Nối</button>
+      </nav>
+
+      <div class="utility-bar">
+        <button id="fontDecBtn" type="button" class="util-btn" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A-</button>
+        <button id="fontIncBtn" type="button" class="util-btn" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+        <button id="musicToggleBtn" type="button" class="util-btn music-btn" aria-pressed="false" title="Bật hoặc tắt nhạc nền">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="musicLabel" class="music-label">Bật nhạc</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile 6-page compact switcher -->
+    <div class="mobile-loc-bar" aria-label="Chọn nhanh 6 Trang Lộc">
+      <button type="button" class="mobile-loc-dot is-active" data-go-page="1">01</button>
+      <button type="button" class="mobile-loc-dot" data-go-page="2">02</button>
+      <button type="button" class="mobile-loc-dot" data-go-page="3">03</button>
+      <button type="button" class="mobile-loc-dot" data-go-page="4">04</button>
+      <button type="button" class="mobile-loc-dot" data-go-page="5">05</button>
+      <button type="button" class="mobile-loc-dot" data-go-page="6">06</button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       4D STAGE — 6 TRANG LỘC
+       ====================================================================== -->
+  <main class="pages-stage">
+
+    <!-- TRANG 1 — CHÀO ĐÓN & CHÂN DUNG TỎA SÁNG (SYMMETRICAL BALANCE) -->
+    <section id="page-1" class="loc-page is-active" aria-labelledby="h1-trang1">
+      <div class="editorial-surface hero-symmetrical">
+        <div class="hero-cover-wrap">
+          <img src="assets/images/cover.jpg" alt="Khoảnh khắc rạng rỡ bên biển xanh của gia đình Anh An Nguyễn" />
+          <div class="hero-cover-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-avatar-medallion">
+          <img src="assets/images/avatar.jpg" alt="Chân dung Anh An Nguyễn" />
+        </div>
+
+        <p class="category-label">Trang Lộc 01 · Chào Đón &amp; Chân Dung Tỏa Sáng</p>
+        <h1 id="h1-trang1" class="display-h1">Anh An Nguyễn</h1>
+        <div class="gold-divider is-centered" aria-hidden="true"></div>
+
+        <div class="hero-badges">
+          <span class="info-pill">ANM GROUP · Xây Dựng &amp; Nội Thất</span>
+          <span class="info-pill">Quê Hương Nghĩa Hành · Quảng Ngãi</span>
+          <span class="info-pill">An Nhật Minh FC · F’Saigon Football Club</span>
+        </div>
+
+        <div class="hero-intro-text">
+          <p class="lead-copy">
+            Giữa nhịp sống rộn ràng và nhiều chuyển động, có những con người luôn để lại ấn tượng sâu sắc bởi sự điềm đạm, chân thành và nguồn năng lượng ấm áp lan tỏa đến mọi người xung quanh.
+          </p>
+          <p class="body-copy">
+            Trang web nhỏ này là một món quà tinh thần trân trọng gửi tặng <strong>Anh An Nguyễn</strong> — người luôn sống trọn vẹn với từng công trình kiến tạo, giữ trọn ngọn lửa đam mê trên sân cỏ và nâng niu từng phút giây hạnh phúc bên tổ ấm thân yêu.
+          </p>
+        </div>
+
+        <blockquote class="pull-quote" style="max-width: 680px; margin-left: auto; margin-right: auto; text-align: left;">
+          “Sự tử tế trong từng việc nhỏ, bản lĩnh trong từng chặng đường lớn và nụ cười luôn hướng về phía trước — đó chính là khí chất làm nên dấu ấn riêng của Anh An Nguyễn.”
+          <cite>Lời Mở Đầu · Tuyển Tập 6 Trang Lộc</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- TRANG 2 — DẤU ẤN & HÀNH TRÌNH TRƯỞNG THÀNH (ASYMMETRICAL: 61.8% TEXT / 38.2% ART) -->
+    <section id="page-2" class="loc-page" aria-labelledby="h2-trang2">
+      <div class="editorial-surface">
+        <div class="golden-split">
+          <div class="split-content">
+            <p class="category-label">Trang Lộc 02 · Dấu Ấn &amp; Hành Trình Trưởng Thành</p>
+            <h2 id="h2-trang2" class="page-h2">Bản Lĩnh Kiến Tạo Từ Những Nền Tảng Cốt Lõi</h2>
+            <p class="body-copy">
+              Từ mảnh đất Nghĩa Hành – Quảng Ngãi giàu nghĩa tình, <strong>Anh An Nguyễn</strong> mang theo tinh thần bền bỉ, thẳng thắn và quyết liệt vào hành trình xây dựng sự nghiệp cùng <strong>ANM GROUP — An Nhật Minh (Xây Dựng và Nội thất)</strong>.
+            </p>
+            <p class="body-copy">
+              Ở anh, sự chuyên nghiệp không nằm ở những lời nói phô trương mà hiện diện trong sự chỉn chu của từng công trình bàn giao đúng hẹn, sự tinh tế trong từng đường nét không gian sống và tấm lòng tận tụy dìu dắt đồng đội trưởng thành từng ngày.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Xây dựng những nền tảng cốt lõi từng ngày — vững từ chất lượng công trình, bền từ chữ tín và ấm áp từ tình người.”
+              <cite>Tinh Thần An Nhật Minh · ANM Group</cite>
+            </blockquote>
+
+            <div class="value-list">
+              <div class="value-item">
+                <span class="value-num">I</span>
+                <div>
+                  <h4>Tâm Huyết Trong Từng Công Trình</h4>
+                  <p>Mỗi tổ ấm do ANM Group hoàn thiện đều gửi gắm gu thẩm mỹ thanh nhã, công năng hài hòa và trách nhiệm trọn vẹn với khách hàng.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-num">II</span>
+                <div>
+                  <h4>Người Dẫn Dắt Chân Thành &amp; Hào Sảng</h4>
+                  <p>Kiên nhẫn đào tạo cộng sự, sẵn sàng chia sẻ kinh nghiệm thực chiến và luôn giữ tinh thần hài hước, gắn kết tập thể như một gia đình.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-num">III</span>
+                <div>
+                  <h4>Nặng Lòng Với Quê Hương Quảng Ngãi</h4>
+                  <p>Dù bận rộn với nhiều dự án, anh luôn đồng hành sôi nổi cùng cộng đồng đồng hương, kết nối anh em bằng sự chân tình bền chặt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-media">
+            <figure class="art-frame">
+              <div class="frame-golden-portrait">
+                <img src="assets/images/moment-01.jpg" alt="Anh An Nguyễn điềm tĩnh chỉ đạo bên đường biên sân cỏ" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>Phong Thái Điềm Tĩnh</strong>
+                <span>Bản lĩnh người dẫn dắt</span>
+              </figcaption>
+            </figure>
+
+            <figure class="art-frame" style="margin-top: 1.5rem;">
+              <div class="frame-golden-landscape">
+                <img src="assets/images/moment-05.jpg" alt="Không gian nội thất tinh tế mang dấu ấn An Nhật Minh Group" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>ANM Group</strong>
+                <span>Nghệ thuật không gian sống</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 3 — ĐAM MÊ & NGUỒN NĂNG LƯỢNG SỐNG (ASYMMETRICAL REVERSED: 38.2% ART / 61.8% TEXT) -->
+    <section id="page-3" class="loc-page" aria-labelledby="h2-trang3">
+      <div class="editorial-surface">
+        <div class="golden-split is-reversed">
+          <div class="split-media">
+            <figure class="art-frame">
+              <div class="frame-golden-landscape">
+                <img src="assets/images/moment-03.jpg" alt="Tập thể An Nhật Minh FC khoác vai đoàn kết trên sân cỏ" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>An Nhật Minh FC</strong>
+                <span>Nhiệt huyết &amp; đoàn kết</span>
+              </figcaption>
+            </figure>
+
+            <figure class="art-frame" style="margin-top: 1.5rem;">
+              <div class="frame-golden-landscape">
+                <img src="assets/images/moment-07.jpg" alt="Khoảnh khắc nắng sớm thanh bình" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>Nhịp Sống An Yên</strong>
+                <span>Năng lượng mỗi sớm mai</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="split-content">
+            <p class="category-label">Trang Lộc 03 · Đam Mê &amp; Nguồn Năng Lượng Sống</p>
+            <h2 id="h2-trang3" class="page-h2">Cháy Hết Mình Trên Sân Cỏ, An Nhiên Giữa Đời Thường</h2>
+            <p class="body-copy">
+              Nếu công việc cho thấy một <strong>Anh An Nguyễn</strong> sắc sảo và bản lĩnh, thì sân cỏ lại là nơi nguồn năng lượng tích cực của anh tỏa sáng rực rỡ nhất. Từ những buổi sáng cuối tuần đồng hành cùng các bạn nhỏ <strong>F’Saigon Football Club</strong> cho tới những trận cầu rực lửa cùng <strong>An Nhật Minh FC</strong> tại Giải đồng hương Quảng Ngãi, anh luôn truyền cảm hứng về kỷ luật, tinh thần đồng đội và niềm vui rèn luyện thể thao.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Bản lĩnh không nằm ở những lời tuyên bố, mà được chứng minh bằng 90 phút trên sân cỏ! Duy trì thể thao để có sức khỏe tốt hơn mỗi ngày.”
+              <cite>Chia Sẻ Tiêu Biểu Của Anh An Nguyễn</cite>
+            </blockquote>
+
+            <div class="value-list">
+              <div class="value-item">
+                <span class="value-num">01</span>
+                <div>
+                  <h4>Ngọn Lửa Thể Thao Bền Bỉ</h4>
+                  <p>Bóng đá không chỉ là môn thể thao yêu thích, mà còn là nơi kết nối tình bằng hữu, rèn ý chí kiên cường và nuôi dưỡng thế hệ trẻ.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-num">02</span>
+                <div>
+                  <h4>Nét Thanh Nhã Từ Điều Giản Dị</h4>
+                  <p>Tận hưởng ánh nắng mai trong trẻo, ly trà ấm cùng những nụ cười dí dỏm đời thường để mỗi ngày mới luôn bắt đầu thật nhẹ nhàng.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-num">03</span>
+                <div>
+                  <h4>Điểm Tựa Hạnh Phúc Của Tổ Ấm</h4>
+                  <p>Những chuyến đi bên gia đình, nụ cười rạng rỡ của người thân trước biển xanh nắng vàng chính là nguồn động lực quý giá nhất.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 4 — NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ (8 CURATED PHOTOS + LIGHTBOX) -->
+    <section id="page-4" class="loc-page" aria-labelledby="h2-trang4">
+      <div class="editorial-surface">
+        <div class="gallery-header">
+          <div>
+            <p class="category-label">Trang Lộc 04 · Những Khoảnh Khắc Đáng Nhớ</p>
+            <h2 id="h2-trang4" class="page-h2" style="margin-bottom: 0;">Phòng Trưng Bày Kỷ Niệm Sắc Nét</h2>
+          </div>
+          <p class="body-copy" style="margin-bottom: 0;">
+            Tuyển chọn 8 khung hình rạng rỡ và chân thực từ hành trình sân cỏ, dấu ấn kiến tạo không gian sống của ANM Group đến những phút giây bình yên mỗi sớm mai. Chạm vào từng bức ảnh để xem trọn vẹn kích thước lớn.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="moment-card is-featured" tabindex="0" role="button" data-caption="Bản lĩnh người dẫn dắt — Anh An Nguyễn điềm tĩnh quan sát và tiếp lửa cho đồng đội bên đường biên sân cỏ.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-01.jpg" alt="Anh An Nguyễn điềm tĩnh chỉ đạo trên sân cỏ" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 01 · Dấu Ấn Lãnh Đạo</p>
+              <h3 class="moment-title">Bản Lĩnh Người Dẫn Dắt Bên Đường Biên</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Truyền lửa chiến thuật — Khoảnh khắc gắn kết và khích lệ tinh thần anh em An Nhật Minh FC trước giờ bóng lăn.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-02.jpg" alt="Anh An Nguyễn trao đổi chiến thuật cùng đội bóng" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 02 · Nhiệt Huyết</p>
+              <h3 class="moment-title">Truyền Lửa Cùng Đồng Đội</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Vòng tay quyết tâm — Tinh thần đồng đội kiên cường của tập thể An Nhật Minh FC trên mặt cỏ xanh.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-03.jpg" alt="Đội bóng An Nhật Minh FC khoác vai trước trận đấu" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 03 · Đoàn Kết</p>
+              <h3 class="moment-title">Một Tập Thể — Một Ý Chí</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Tự hào nghĩa tình quê hương — Đội hình thi đấu tại Giải bóng đá sân 11 Hội đồng hương tỉnh Quảng Ngãi lần thứ XIII.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-04.jpg" alt="Đội bóng tại Giải bóng đá Hội đồng hương tỉnh Quảng Ngãi" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 04 · Quê Hương</p>
+              <h3 class="moment-title">Nghĩa Tình Đồng Hương Quảng Ngãi</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Dấu ấn ANM Group — Không gian phòng ngủ thanh nhã với sắc xanh ngọc dịu mắt và ánh sáng tự nhiên hài hòa.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-05.jpg" alt="Thiết kế nội thất phòng ngủ của An Nhật Minh Group" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 05 · Kiến Tạo</p>
+              <h3 class="moment-title">Dấu Ấn Không Gian ANM Group</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Chỉn chu từng chi tiết — Góc bếp hiện đại ấm cúng kết hợp vân gỗ tự nhiên và sắc ngọc sang trọng từ An Nhật Minh Group.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-06.jpg" alt="Thiết kế nội thất gian bếp hiện đại của An Nhật Minh Group" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 06 · Tinh Tế</p>
+              <h3 class="moment-title">Chỉn Chu Trong Từng Đường Nét</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Nắng sớm an yên — Đón tia nắng đầu ngày trong trẻo, giữ tinh thần sảng khoái cho một hành trình mới.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-07.jpg" alt="Bình minh nắng sớm trong lành" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 07 · Bình Minh</p>
+              <h3 class="moment-title">Nắng Sớm An Yên Đầu Ngày</h3>
+            </div>
+          </article>
+
+          <article class="moment-card" tabindex="0" role="button" data-caption="Hương vị bình dị — Ly trà thảo mộc ấm áp cùng thức quà sáng thân thương giữa phố sớm rợp sắc cờ hoa.">
+            <div class="moment-img-wrap">
+              <img src="assets/images/moment-08.jpg" alt="Ly trà sáng và quà quê bình dị" loading="lazy" />
+              <span class="moment-zoom-badge">Phóng lớn</span>
+            </div>
+            <div class="moment-meta">
+              <p class="moment-tag">Khoảnh Khắc 08 · Đời Thường</p>
+              <h3 class="moment-title">Hương Trà Ấm Giữa Phố Xanh</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 5 — LỜI CHÚC TRI ÂN & KÍNH CHÚC (ASYMMETRICAL: 61.8% BLESSING / 38.2% FAMILY FRAME) -->
+    <section id="page-5" class="loc-page" aria-labelledby="h2-trang5">
+      <div class="editorial-surface">
+        <div class="golden-split">
+          <div class="split-content">
+            <p class="category-label">Trang Lộc 05 · Lời Chúc Tri Ân &amp; Kính Chúc</p>
+            <h2 id="h2-trang5" class="page-h2">Gửi Trọn Tâm Tình — Kính Chúc Bình An &amp; Rực Rỡ</h2>
+            <p class="body-copy">
+              Xin trân trọng gửi tới <strong>Anh An Nguyễn</strong> những lời chúc tốt đẹp và chân thành nhất. Mong rằng trên mỗi chặng đường phía trước, anh luôn giữ trọn sức khỏe dẻo dai, tinh thần lạc quan và gặt hái thật nhiều thành tựu rực rỡ.
+            </p>
+
+            <div class="poem-scroll">
+              <p class="poem-stanza">
+                Chúc anh tâm sáng, bước chân bền,<br />
+                Dựng xây tổ ấm đẹp muôn miền.<br />
+                Công trình vững chãi, danh thêm rạng,<br />
+                Chữ tín vuông tròn, phúc nối liên.
+              </p>
+              <p class="poem-stanza">
+                Sân cỏ tung hoành, giữ sức xuân,<br />
+                Nghĩa tình bằng hữu mãi ân cần.<br />
+                Gia đình hạnh phúc, cười viên mãn,<br />
+                Vạn sự hanh thông, trọn cát lành.
+              </p>
+            </div>
+
+            <div class="blessing-chips">
+              <div class="blessing-chip">
+                <strong>Sức Khỏe Dồi Dào</strong>
+                <span>Bền bỉ trên từng bước chạy sân cỏ và luôn tràn đầy sinh lực mỗi ngày.</span>
+              </div>
+              <div class="blessing-chip">
+                <strong>Sự Nghiệp Hanh Thông</strong>
+                <span>ANM Group ngày càng phát triển vững mạnh, kiến tạo thêm nhiều công trình tinh hoa.</span>
+              </div>
+              <div class="blessing-chip">
+                <strong>Gia Đạo An Hòa</strong>
+                <span>Tổ ấm luôn ngập tràn tiếng cười, bình yên và những hành trình ngập nắng.</span>
+              </div>
+              <div class="blessing-chip">
+                <strong>Bằng Hữu Vững Bền</strong>
+                <span>Luôn có những người cộng sự tin cậy và anh em đồng hành gắn bó dài lâu.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-media">
+            <figure class="art-frame">
+              <div class="frame-golden-portrait">
+                <img src="assets/images/avatar.jpg" alt="Chân dung rạng rỡ của Anh An Nguyễn" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>Anh An Nguyễn</strong>
+                <span>Vững vàng &amp; tỏa sáng</span>
+              </figcaption>
+            </figure>
+
+            <figure class="art-frame" style="margin-top: 1.5rem;">
+              <div class="frame-golden-landscape">
+                <img src="assets/images/cover.jpg" alt="Gia đình hạnh phúc bên biển xanh" />
+              </div>
+              <figcaption class="frame-caption">
+                <strong>Hạnh Phúc Viên Mãn</strong>
+                <span>Biển xanh &amp; nắng ấm</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 6 — KẾT NỐI FACEBOOK & LỜI HẸN ĐỒNG HÀNH (SYMMETRICAL BALANCE) -->
+    <section id="page-6" class="loc-page" aria-labelledby="h2-trang6">
+      <div class="editorial-surface">
+        <div class="connect-symmetrical">
+          <div class="connect-portrait">
+            <img src="assets/images/avatar.jpg" alt="Chân dung Anh An Nguyễn" />
+          </div>
+
+          <p class="category-label">Trang Lộc 06 · Kết Nối &amp; Lời Hẹn Đồng Hành</p>
+          <h2 id="h2-trang6" class="page-h2">Giữ Mãi Nhịp Cầu Kết Nối &amp; Trân Quý</h2>
+          <div class="gold-divider is-centered" aria-hidden="true"></div>
+
+          <p class="lead-copy">
+            Cảm ơn <strong>Anh An Nguyễn</strong> vì nguồn năng lượng tích cực, sự tử tế và những giá trị đẹp mà anh vẫn luôn lan tỏa mỗi ngày. Mong rằng chúng ta sẽ còn nhiều dịp hội ngộ, sẻ chia và đồng hành thật vui trên chặng đường sắp tới.
+          </p>
+
+          <div>
+            <a
+              href="https://www.facebook.com/an.nguyen.1690671"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-facebook-cta"
+            >
+              <span>Kết nối Facebook Chính Chủ</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="gift-inscription-box">
+            <p class="gift-inscription-label">Lời Nhắn Gửi Trân Trọng</p>
+            <p class="gift-inscription-exact">Món quà tặng anh An Nguyễn</p>
+            <p class="body-copy" style="margin-top: 0.75rem; color: var(--ink-muted);">
+              Kính chúc anh cùng gia đình luôn mạnh khỏe, bình an, vững bước thành công và giữ mãi nụ cười rạng rỡ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-PAGE NAVIGATION CONTROLS -->
+    <div class="page-pager" aria-label="Chuyển trang trước và sau">
+      <button id="prevPageBtn" type="button" class="pager-btn" disabled>
+        <span aria-hidden="true">←</span>
+        <span>Trang Trước</span>
+      </button>
+
+      <div id="pageIndicator" class="pager-indicator" aria-live="polite">
+        Trang <span>01</span> / 06
+      </div>
+
+      <button id="nextPageBtn" type="button" class="pager-btn is-primary">
+        <span>Trang Kế Tiếp</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       GLOBAL FOOTER — EXACT VERBATIM MESSAGE
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-exact-message">Món quà tặng anh An Nguyễn</p>
+      <p class="footer-meta">Ấn phẩm nghệ thuật 6 Trang Lộc · Âm nhạc: Nothing's Gonna Change My Love for You</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       LIGHTBOX VIEWER
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Xem ảnh kích thước lớn">
+    <div class="lightbox-dialog">
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+      </figure>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button id="lightboxPrev" type="button" class="lb-btn">← Ảnh trước</button>
+        <button id="lightboxClose" type="button" class="lb-btn">Đóng ✕</button>
+        <button id="lightboxNext" type="button" class="lb-btn">Ảnh sau →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
